@@ -71,20 +71,56 @@ public class FenetrePrincipale extends javax.swing.JFrame {
             PanneauBoutonsHorizontaux.add(bouton_colonne);
         }
 
+// 5) Boutons diagonales (panneau en bas, 2 cases)
+        PanneauDiagonales.removeAll();
+        PanneauDiagonales.setLayout(new GridLayout(1, 2));
+
+        JButton btnDiagDesc = new JButton("D+ (↘)");
+        btnDiagDesc.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                jouerDiagonaleDesc();
+            }
+        });
+
+        JButton btnDiagMont = new JButton("D- (↗)");
+        btnDiagMont.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                jouerDiagonaleMont();
+            }
+        });
+
+        PanneauDiagonales.add(btnDiagDesc);
+        PanneauDiagonales.add(btnDiagMont);
+
 // refresh Swing
         this.pack();
         this.revalidate();
         this.repaint();
 
     }
-    
-    private void jouerColonne(int idxColonne) {
-    grille.activerColonneDeCellules(idxColonne);
+
+    private void jouerDiagonaleDesc() {
+    grille.activerDiagonaleDescendante();
     nbCoups++;
     repaint();
     verifierFin();
 }
 
+private void jouerDiagonaleMont() {
+    grille.activerDiagonaleMontante();
+    nbCoups++;
+    repaint();
+    verifierFin();
+}
+
+    private void jouerColonne(int idxColonne) {
+        grille.activerColonneDeCellules(idxColonne);
+        nbCoups++;
+        repaint();
+        verifierFin();
+    }
 
     public void initialiserPartie() {
         nbCoups = 0;
@@ -108,12 +144,9 @@ public class FenetrePrincipale extends javax.swing.JFrame {
     }
 
 private void desactiverBoutonsAction() {
-    for (java.awt.Component c : PanneauBoutonsVerticaux.getComponents()) {
-        c.setEnabled(false);
-    }
-    for (java.awt.Component c : PanneauBoutonsHorizontaux.getComponents()) {
-        c.setEnabled(false);
-    }
+    for (java.awt.Component c : PanneauBoutonsVerticaux.getComponents()) c.setEnabled(false);
+    for (java.awt.Component c : PanneauBoutonsHorizontaux.getComponents()) c.setEnabled(false);
+    for (java.awt.Component c : PanneauDiagonales.getComponents()) c.setEnabled(false);
 }
 
 
@@ -129,7 +162,7 @@ private void desactiverBoutonsAction() {
         PanneauGrille = new javax.swing.JPanel();
         PanneauBoutonsHorizontaux = new javax.swing.JPanel();
         PanneauBoutonsVerticaux = new javax.swing.JPanel();
-        jPanel1 = new javax.swing.JPanel();
+        PanneauDiagonales = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -162,7 +195,7 @@ private void desactiverBoutonsAction() {
             .addGap(0, 40, Short.MAX_VALUE)
         );
 
-        getContentPane().add(PanneauBoutonsHorizontaux, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 20, 400, 40));
+        getContentPane().add(PanneauBoutonsHorizontaux, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 10, 400, 40));
 
         PanneauBoutonsVerticaux.setBackground(new java.awt.Color(204, 255, 204));
 
@@ -179,20 +212,20 @@ private void desactiverBoutonsAction() {
 
         getContentPane().add(PanneauBoutonsVerticaux, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 70, 50, 400));
 
-        jPanel1.setBackground(new java.awt.Color(204, 255, 204));
+        PanneauDiagonales.setBackground(new java.awt.Color(204, 255, 204));
 
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+        javax.swing.GroupLayout PanneauDiagonalesLayout = new javax.swing.GroupLayout(PanneauDiagonales);
+        PanneauDiagonales.setLayout(PanneauDiagonalesLayout);
+        PanneauDiagonalesLayout.setHorizontalGroup(
+            PanneauDiagonalesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGap(0, 400, Short.MAX_VALUE)
         );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+        PanneauDiagonalesLayout.setVerticalGroup(
+            PanneauDiagonalesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGap(0, 50, Short.MAX_VALUE)
         );
 
-        getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 490, 400, 50));
+        getContentPane().add(PanneauDiagonales, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 490, 400, 50));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -225,7 +258,7 @@ private void desactiverBoutonsAction() {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel PanneauBoutonsHorizontaux;
     private javax.swing.JPanel PanneauBoutonsVerticaux;
+    private javax.swing.JPanel PanneauDiagonales;
     private javax.swing.JPanel PanneauGrille;
-    private javax.swing.JPanel jPanel1;
     // End of variables declaration//GEN-END:variables
 }
