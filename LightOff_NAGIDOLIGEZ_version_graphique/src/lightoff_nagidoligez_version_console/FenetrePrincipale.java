@@ -1,39 +1,121 @@
 package lightoff_nagidoligez_version_console;
 
+import java.awt.GridLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import javax.swing.JButton;
+
 public class FenetrePrincipale extends javax.swing.JFrame {
+
+    private GrilleDeJeu grille;
+    private int nbCoups;
+
+    private int nbLignes = 10;
+    private int nbColonnes = 10;
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FenetrePrincipale.class.getName());
 
     public FenetrePrincipale() {
         initComponents();
-        this.setSize(600, 600);
-        this.setLocationRelativeTo(null);
+        this.setSize(700, 700);
 
-        int nbLignes = 10;
-        int nbColonnes = 10;
+// 1) Init logique
         this.grille = new GrilleDeJeu(nbLignes, nbColonnes);
         this.nbCoups = 0;
         initialiserPartie();
 
-        PanneauGrille.setLayout(new java.awt.GridLayout(nbLignes, nbColonnes));
+// 2) Grille graphique
+        PanneauGrille.removeAll();
+        PanneauGrille.setLayout(new GridLayout(nbLignes, nbColonnes));
 
         for (int i = 0; i < nbLignes; i++) {
             for (int j = 0; j < nbColonnes; j++) {
-                CelluleGraphique bouton_cellule
-                        = new CelluleGraphique(grille.matriceCellules[i][j], 36, 36);
-                PanneauGrille.add(bouton_cellule);
-
+                CelluleGraphique cg = new CelluleGraphique(grille.matriceCellules[i][j], 36, 36);
+                PanneauGrille.add(cg);
             }
         }
+
+// 3) Boutons "lignes" dynamiques (méthode 8 - propre)
+        PanneauBoutonsVerticaux.removeAll();
+        PanneauBoutonsVerticaux.setLayout(new GridLayout(nbLignes, 1));
+
+        for (int i = 0; i < nbLignes; i++) {
+            JButton bouton_ligne = new JButton(); // tu peux mettre "A","B",... si tu veux
+            final int idx = i;
+
+            ActionListener ecouteurClick = new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    jouerLigne(idx);   // méthode intermédiaire (voir plus bas)
+                }
+            };
+
+            bouton_ligne.addActionListener(ecouteurClick);
+            PanneauBoutonsVerticaux.add(bouton_ligne);
+        }
+// 4) Boutons "colonnes" dynamiques (horizontaux)
+        PanneauBoutonsHorizontaux.removeAll();
+        PanneauBoutonsHorizontaux.setLayout(new GridLayout(1, nbColonnes));
+
+        for (int j = 0; j < nbColonnes; j++) {
+            JButton bouton_colonne = new JButton(String.valueOf(j)); // affiche 0..9
+            final int idx = j;
+
+            bouton_colonne.addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    jouerColonne(idx);
+                }
+            });
+
+            PanneauBoutonsHorizontaux.add(bouton_colonne);
+        }
+
+// refresh Swing
+        this.pack();
+        this.revalidate();
+        this.repaint();
+
     }
-    private GrilleDeJeu grille;
-    private int nbCoups;
+    
+    private void jouerColonne(int idxColonne) {
+    grille.activerColonneDeCellules(idxColonne);
+    nbCoups++;
+    repaint();
+    verifierFin();
+}
+
 
     public void initialiserPartie() {
         nbCoups = 0;
         grille.eteindreToutesLesCellules();
         grille.melangerMatriceAleatoirement(10);
+        repaint();
     }
+
+    private void jouerLigne(int idxLigne) {
+        grille.activerLigneDeCellules(idxLigne);
+        nbCoups++;
+        repaint();
+        verifierFin();
+    }
+
+    private void verifierFin() {
+        if (grille.cellulesToutesEteintes()) {
+            System.out.println("Victoire en " + nbCoups + " coups !");
+            desactiverBoutonsAction();
+        }
+    }
+
+private void desactiverBoutonsAction() {
+    for (java.awt.Component c : PanneauBoutonsVerticaux.getComponents()) {
+        c.setEnabled(false);
+    }
+    for (java.awt.Component c : PanneauBoutonsHorizontaux.getComponents()) {
+        c.setEnabled(false);
+    }
+}
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -45,6 +127,9 @@ public class FenetrePrincipale extends javax.swing.JFrame {
     private void initComponents() {
 
         PanneauGrille = new javax.swing.JPanel();
+        PanneauBoutonsHorizontaux = new javax.swing.JPanel();
+        PanneauBoutonsVerticaux = new javax.swing.JPanel();
+        jPanel1 = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -62,7 +147,52 @@ public class FenetrePrincipale extends javax.swing.JFrame {
             .addGap(0, 400, Short.MAX_VALUE)
         );
 
-        getContentPane().add(PanneauGrille, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 20, 400, 400));
+        getContentPane().add(PanneauGrille, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 70, 400, 400));
+
+        PanneauBoutonsHorizontaux.setBackground(new java.awt.Color(204, 255, 204));
+
+        javax.swing.GroupLayout PanneauBoutonsHorizontauxLayout = new javax.swing.GroupLayout(PanneauBoutonsHorizontaux);
+        PanneauBoutonsHorizontaux.setLayout(PanneauBoutonsHorizontauxLayout);
+        PanneauBoutonsHorizontauxLayout.setHorizontalGroup(
+            PanneauBoutonsHorizontauxLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 400, Short.MAX_VALUE)
+        );
+        PanneauBoutonsHorizontauxLayout.setVerticalGroup(
+            PanneauBoutonsHorizontauxLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 40, Short.MAX_VALUE)
+        );
+
+        getContentPane().add(PanneauBoutonsHorizontaux, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 20, 400, 40));
+
+        PanneauBoutonsVerticaux.setBackground(new java.awt.Color(204, 255, 204));
+
+        javax.swing.GroupLayout PanneauBoutonsVerticauxLayout = new javax.swing.GroupLayout(PanneauBoutonsVerticaux);
+        PanneauBoutonsVerticaux.setLayout(PanneauBoutonsVerticauxLayout);
+        PanneauBoutonsVerticauxLayout.setHorizontalGroup(
+            PanneauBoutonsVerticauxLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 50, Short.MAX_VALUE)
+        );
+        PanneauBoutonsVerticauxLayout.setVerticalGroup(
+            PanneauBoutonsVerticauxLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 400, Short.MAX_VALUE)
+        );
+
+        getContentPane().add(PanneauBoutonsVerticaux, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 70, 50, 400));
+
+        jPanel1.setBackground(new java.awt.Color(204, 255, 204));
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 400, Short.MAX_VALUE)
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 50, Short.MAX_VALUE)
+        );
+
+        getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 490, 400, 50));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -93,6 +223,9 @@ public class FenetrePrincipale extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JPanel PanneauBoutonsHorizontaux;
+    private javax.swing.JPanel PanneauBoutonsVerticaux;
     private javax.swing.JPanel PanneauGrille;
+    private javax.swing.JPanel jPanel1;
     // End of variables declaration//GEN-END:variables
 }
