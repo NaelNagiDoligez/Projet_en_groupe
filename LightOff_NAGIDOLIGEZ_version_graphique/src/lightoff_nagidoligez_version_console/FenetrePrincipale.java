@@ -17,7 +17,9 @@ public class FenetrePrincipale extends javax.swing.JFrame {
 
     public FenetrePrincipale() {
         initComponents();
-        this.setSize(700, 700);
+           pack();                 // calcule la taille idéale
+    setSize(700, 700);      // force ensuite
+    setLocationRelativeTo(null);
 
 // 1) Init logique
         this.grille = new GrilleDeJeu(nbLignes, nbColonnes);
@@ -34,10 +36,14 @@ public class FenetrePrincipale extends javax.swing.JFrame {
                 PanneauGrille.add(cg);
             }
         }
+PanneauBoutonsVerticaux.removeAll();
+PanneauBoutonsVerticaux.setLayout(new GridLayout(nbLignes, 1, 8, 8));
+// puis la boucle for qui ajoute les boutons
+
 
 // 3) Boutons "lignes" dynamiques (méthode 8 - propre)
         PanneauBoutonsVerticaux.removeAll();
-        PanneauBoutonsVerticaux.setLayout(new GridLayout(nbLignes, 1));
+        PanneauBoutonsVerticaux.setLayout(new GridLayout(nbLignes, 1, 8, 8));
 
         for (int i = 0; i < nbLignes; i++) {
             JButton bouton_ligne = new JButton(); // tu peux mettre "A","B",... si tu veux
@@ -55,7 +61,7 @@ public class FenetrePrincipale extends javax.swing.JFrame {
         }
 // 4) Boutons "colonnes" dynamiques (horizontaux)
         PanneauBoutonsHorizontaux.removeAll();
-        PanneauBoutonsHorizontaux.setLayout(new GridLayout(1, nbColonnes));
+        PanneauBoutonsHorizontaux.setLayout(new GridLayout(1, nbColonnes, 8, 8));
 
         for (int j = 0; j < nbColonnes; j++) {
             JButton bouton_colonne = new JButton(String.valueOf(j)); // affiche 0..9
@@ -73,9 +79,9 @@ public class FenetrePrincipale extends javax.swing.JFrame {
 
 // 5) Boutons diagonales (panneau en bas, 2 cases)
         PanneauDiagonales.removeAll();
-        PanneauDiagonales.setLayout(new GridLayout(1, 2));
+        PanneauDiagonales.setLayout(new GridLayout(1, 2, 12, 12));
 
-        JButton btnDiagDesc = new JButton("D+ (↘)");
+        JButton btnDiagDesc = new JButton("↘");
         btnDiagDesc.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -83,7 +89,7 @@ public class FenetrePrincipale extends javax.swing.JFrame {
             }
         });
 
-        JButton btnDiagMont = new JButton("D- (↗)");
+        JButton btnDiagMont = new JButton("↗");
         btnDiagMont.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
