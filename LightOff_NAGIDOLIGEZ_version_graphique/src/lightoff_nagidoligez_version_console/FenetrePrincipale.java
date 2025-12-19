@@ -17,9 +17,14 @@ public class FenetrePrincipale extends javax.swing.JFrame {
 
     public FenetrePrincipale() {
         initComponents();
+        
+    setTitle("Lights Off - Accueil");
+    setLocationRelativeTo(null); // centre
+    setResizable(false);
+    
         setPreferredSize(new java.awt.Dimension(600, 600));
            pack();                 // calcule la taille idéale
-    setSize(700, 700);      // force ensuite
+    setSize(650, 600);      // force ensuite
     setLocationRelativeTo(null);
 
 // 1) Init logique

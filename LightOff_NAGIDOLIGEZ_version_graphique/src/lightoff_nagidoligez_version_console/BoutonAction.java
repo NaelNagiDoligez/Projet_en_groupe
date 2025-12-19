@@ -12,6 +12,7 @@ public class BoutonAction extends JButton {
     public BoutonAction(String text) {
         super(text);
 
+        
         setFocusPainted(false);
         setBorderPainted(false);
         setContentAreaFilled(false);
