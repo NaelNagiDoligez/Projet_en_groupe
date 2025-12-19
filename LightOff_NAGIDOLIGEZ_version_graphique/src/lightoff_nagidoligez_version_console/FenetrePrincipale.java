@@ -157,6 +157,12 @@ private void desactiverBoutonsAction() {
     for (java.awt.Component c : PanneauDiagonales.getComponents()) c.setEnabled(false);
 }
 
+private void retourAccueil() {
+    Accueil accueil = new Accueil();
+    accueil.setVisible(true);
+    this.dispose(); // ferme le jeu => reset garanti quand tu relances via "Jouer"
+}
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -171,6 +177,7 @@ private void desactiverBoutonsAction() {
         PanneauBoutonsHorizontaux = new javax.swing.JPanel();
         PanneauBoutonsVerticaux = new javax.swing.JPanel();
         PanneauDiagonales = new javax.swing.JPanel();
+        btnAccueil = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -188,7 +195,7 @@ private void desactiverBoutonsAction() {
             .addGap(0, 400, Short.MAX_VALUE)
         );
 
-        getContentPane().add(PanneauGrille, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 70, 400, 400));
+        getContentPane().add(PanneauGrille, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 70, 400, 400));
 
         PanneauBoutonsHorizontaux.setBackground(new java.awt.Color(204, 255, 204));
 
@@ -203,7 +210,7 @@ private void desactiverBoutonsAction() {
             .addGap(0, 40, Short.MAX_VALUE)
         );
 
-        getContentPane().add(PanneauBoutonsHorizontaux, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 10, 400, 40));
+        getContentPane().add(PanneauBoutonsHorizontaux, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 10, 400, 40));
 
         PanneauBoutonsVerticaux.setBackground(new java.awt.Color(204, 255, 204));
 
@@ -218,7 +225,7 @@ private void desactiverBoutonsAction() {
             .addGap(0, 400, Short.MAX_VALUE)
         );
 
-        getContentPane().add(PanneauBoutonsVerticaux, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 70, 50, 400));
+        getContentPane().add(PanneauBoutonsVerticaux, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 70, 50, 400));
 
         PanneauDiagonales.setBackground(new java.awt.Color(204, 255, 204));
 
@@ -233,10 +240,23 @@ private void desactiverBoutonsAction() {
             .addGap(0, 50, Short.MAX_VALUE)
         );
 
-        getContentPane().add(PanneauDiagonales, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 490, 400, 50));
+        getContentPane().add(PanneauDiagonales, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 490, 400, 50));
+
+        btnAccueil.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btnAccueil.setText("ACCUEIL");
+        btnAccueil.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAccueilActionPerformed(evt);
+            }
+        });
+        getContentPane().add(btnAccueil, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 250, -1, -1));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnAccueilActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAccueilActionPerformed
+    retourAccueil();
+    }//GEN-LAST:event_btnAccueilActionPerformed
 
     /**
      * @param args the command line arguments
@@ -268,5 +288,6 @@ private void desactiverBoutonsAction() {
     private javax.swing.JPanel PanneauBoutonsVerticaux;
     private javax.swing.JPanel PanneauDiagonales;
     private javax.swing.JPanel PanneauGrille;
+    private javax.swing.JButton btnAccueil;
     // End of variables declaration//GEN-END:variables
 }
