@@ -43,40 +43,36 @@ PanneauBoutonsVerticaux.setLayout(new GridLayout(nbLignes, 1, 8, 8));
 
 
 // 3) Boutons "lignes" dynamiques (méthode 8 - propre)
-        PanneauBoutonsVerticaux.removeAll();
-        PanneauBoutonsVerticaux.setLayout(new GridLayout(nbLignes, 1, 8, 8));
+ PanneauBoutonsVerticaux.removeAll();
+PanneauBoutonsVerticaux.setLayout(new GridLayout(nbLignes, 1, 10, 10)); // gaps un peu plus grands
 
-        for (int i = 0; i < nbLignes; i++) {
-            JButton bouton_ligne = new JButton(); // tu peux mettre "A","B",... si tu veux
-            final int idx = i;
+for (int i = 0; i < nbLignes; i++) {
+    String lettre = String.valueOf((char)('A' + i));
+    BoutonAction bouton_ligne = new BoutonAction(lettre);
 
-            ActionListener ecouteurClick = new ActionListener() {
-                @Override
-                public void actionPerformed(ActionEvent e) {
-                    jouerLigne(idx);   // méthode intermédiaire (voir plus bas)
-                }
-            };
+    bouton_ligne.setToolTipText("Activer ligne "+ lettre);
+    bouton_ligne.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
 
-            bouton_ligne.addActionListener(ecouteurClick);
-            PanneauBoutonsVerticaux.add(bouton_ligne);
-        }
+    final int idx = i;
+    bouton_ligne.addActionListener(e -> jouerLigne(idx));
+
+    PanneauBoutonsVerticaux.add(bouton_ligne);
+}
+
 // 4) Boutons "colonnes" dynamiques (horizontaux)
-        PanneauBoutonsHorizontaux.removeAll();
-        PanneauBoutonsHorizontaux.setLayout(new GridLayout(1, nbColonnes, 8, 8));
+PanneauBoutonsHorizontaux.removeAll();
+PanneauBoutonsHorizontaux.setLayout(new GridLayout(1, nbColonnes, 10, 10)); // gaps
 
-        for (int j = 0; j < nbColonnes; j++) {
-            JButton bouton_colonne = new JButton(String.valueOf(j)); // affiche 0..9
-            final int idx = j;
+for (int j = 0; j < nbColonnes; j++) {
+    BoutonAction bouton_colonne = new BoutonAction(String.valueOf(j)); // 0..9
+    bouton_colonne.setToolTipText("Activer colonne " + j);
+    bouton_colonne.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
 
-            bouton_colonne.addActionListener(new ActionListener() {
-                @Override
-                public void actionPerformed(ActionEvent e) {
-                    jouerColonne(idx);
-                }
-            });
+    final int idx = j;
+    bouton_colonne.addActionListener(e -> jouerColonne(idx));
 
-            PanneauBoutonsHorizontaux.add(bouton_colonne);
-        }
+    PanneauBoutonsHorizontaux.add(bouton_colonne);
+}
 
 // 5) Boutons diagonales (panneau en bas, 2 cases)
         PanneauDiagonales.removeAll();
