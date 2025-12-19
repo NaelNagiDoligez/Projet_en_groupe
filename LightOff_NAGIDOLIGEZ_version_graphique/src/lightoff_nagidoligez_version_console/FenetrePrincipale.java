@@ -17,6 +17,7 @@ public class FenetrePrincipale extends javax.swing.JFrame {
 
     public FenetrePrincipale() {
         initComponents();
+        setPreferredSize(new java.awt.Dimension(600, 600));
            pack();                 // calcule la taille idéale
     setSize(700, 700);      // force ensuite
     setLocationRelativeTo(null);
