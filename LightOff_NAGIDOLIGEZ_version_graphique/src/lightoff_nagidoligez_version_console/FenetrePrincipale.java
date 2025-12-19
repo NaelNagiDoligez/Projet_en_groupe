@@ -148,6 +148,9 @@ private void jouerDiagonaleMont() {
         if (grille.cellulesToutesEteintes()) {
             System.out.println("Victoire en " + nbCoups + " coups !");
             desactiverBoutonsAction();
+            
+        FenetreVictoire f = new FenetreVictoire(this, nbCoups);
+        f.setVisible(true);
         }
     }
 
@@ -157,12 +160,22 @@ private void desactiverBoutonsAction() {
     for (java.awt.Component c : PanneauDiagonales.getComponents()) c.setEnabled(false);
 }
 
-private void retourAccueil() {
+public void retourAccueil() {
     Accueil accueil = new Accueil();
     accueil.setVisible(true);
     this.dispose(); // ferme le jeu => reset garanti quand tu relances via "Jouer"
 }
 
+public void rejouer() {
+    // réactive les boutons
+    for (java.awt.Component c : PanneauBoutonsVerticaux.getComponents()) c.setEnabled(true);
+    for (java.awt.Component c : PanneauBoutonsHorizontaux.getComponents()) c.setEnabled(true);
+    for (java.awt.Component c : PanneauDiagonales.getComponents()) c.setEnabled(true);
+
+    // relance une partie
+    initialiserPartie();
+    repaint();
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
